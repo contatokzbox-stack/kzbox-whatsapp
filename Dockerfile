@@ -10,6 +10,8 @@ ENV NEXTAUTH_SECRET="valor_so_para_a_montagem_sem_uso_no_servidor"
 RUN git init -q . \
  && git fetch -q --depth 1 https://github.com/mrifqidaffaaditya/WA-AKG.git 34f4f82fbfd17b7d013994e88147308a89e8ff6d \
  && git checkout -q FETCH_HEAD && rm -rf .git
+# Bibliotecas atualizadas em 24/12/2026, sem as falhas graves conhecidas. As versões exatas estão em package-lock.json.
+COPY package.json package-lock.json ./
 RUN npm ci --include=dev --legacy-peer-deps && npm cache clean --force
 RUN npx prisma generate && NODE_ENV=production npm run build
 
